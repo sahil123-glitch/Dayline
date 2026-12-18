@@ -1,0 +1,23 @@
+{
+  "name": "dayline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private, multi-user task manager built with React, Express and MongoDB.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:memory": "concurrently -k -n api,web -c green,cyan \"npm run dev:memory -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "test": "npm test -w server && npm test -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

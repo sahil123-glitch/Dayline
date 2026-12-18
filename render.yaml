@@ -1,0 +1,24 @@
+# Render Blueprint: one web service that runs the API and serves the React app.
+services:
+  - type: web
+    name: dayline
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DEMO_ACCOUNT
+        value: "true"
+      # The in-memory test database isn't needed on the server.
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      # Entered in the Render dashboard, never stored in Git.
+      - key: MONGODB_URI
+        sync: false
