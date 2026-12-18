@@ -2,6 +2,10 @@
 
 A personal task manager for multiple users. Each person signs in to their own account and can only ever reach their own tasks. That rule is enforced by the API, not just by the interface.
 
+**Live app:** <https://dayline-4ncm.onrender.com>
+
+It runs on a free plan that sleeps when idle, so the first visit can take about a minute.
+
 ![Task overview](docs/screenshots/tasks.png)
 
 ## Demo account
@@ -46,8 +50,8 @@ You need [Node.js](https://nodejs.org) 22.22 or newer and npm.
 ### 1. Install
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/sahil123-glitch/dayline.git
+cd dayline
 npm install
 ```
 
